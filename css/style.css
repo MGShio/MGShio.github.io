@@ -40,6 +40,11 @@ h1,h2,h3,h4,h5
         padding-top: 100px;
         padding-bottom: 120px;
     }
+#contact
+    {
+        min-height: 0;
+        padding-bottom: 48px;
+    }
 /* end all section */
 
 /* start simpletextrotator */
@@ -405,15 +410,16 @@ h1,h2,h3,h4,h5
 /* start footer */
 footer
     {
+        min-height: 0;
         border-top: 1px solid #090909;
         text-align: center;
-        padding-top: 40px;
-        padding-bottom: 20px;
+        padding: 20px 0 16px;
         margin-top: 0;
     }
 footer hr
     {
         width: 100px;
+        margin: 0 auto 16px;
     }
 /* end footer */
 
@@ -428,15 +434,19 @@ footer hr
     {
         display: inline-block;
         list-style: none;
+        margin: 0 12px;
     }
 .social-icon li a
     {
+        display: inline-block;
         border-radius: 50%;
         color: #606060;
         text-decoration: none;
         transition: all 0.4s ease-in-out;
         text-align: center;
-        margin-right: 10px;
+        font-size: 48px;
+        line-height: 1;
+        padding: 8px;
     }
 .social-icon li a:hover
     {
@@ -453,5 +463,13 @@ footer hr
     #home .language-toggle {
         top: 12px;
         right: 12px;
+    }
+
+    .social-icon li {
+        margin: 0 6px;
+    }
+
+    .social-icon li a {
+        font-size: 32px;
     }
 }
