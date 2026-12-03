@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#333"/>
+<rect x="50" y="50" width="300" height="200" fill="#444" rx="10"/>
+<rect x="70" y="70" width="260" height="40" fill="#D43F52" rx="5"/>
+<text x="200" y="95" text-anchor="middle" fill="white" font-family="Arial" font-size="16" font-weight="bold">Plateforme de Réservation</text>
+
+<rect x="70" y="130" width="80" height="60" fill="#555" rx="5"/>
+<text x="110" y="165" text-anchor="middle" fill="white" font-family="Arial" font-size="10">Calendrier</text>
+
+<rect x="160" y="130" width="80" height="60" fill="#555" rx="5"/>
+<text x="200" y="165" text-anchor="middle" fill="white" font-family="Arial" font-size="10">Hébergements</text>
+
+<rect x="250" y="130" width="80" height="60" fill="#555" rx="5"/>
+<text x="290" y="165" text-anchor="middle" fill="white" font-family="Arial" font-size="10">Paiement</text>
+
+<rect x="70" y="200" width="260" height="20" fill="#666" rx="5"/>
+<text x="200" y="260" text-anchor="middle" fill="#999" font-family="Arial" font-size="12">React | Next.js | TypeScript</text>
+</svg>
