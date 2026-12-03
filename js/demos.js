@@ -3,6 +3,10 @@
  * Compatible GitHub.io (statique uniquement)
  */
 
+function translate(key, parameters) {
+    return window.portfolioI18n.translate(key, parameters);
+}
+
 // ============================================
 // DEMO 1: TODO LIST (Vanilla JavaScript)
 // ============================================
@@ -14,7 +18,7 @@ function initTodoList() {
     if (!todoInput || !todoAddBtn || !todoList) return;
 
     // Charger les todos depuis localStorage
-    const todos = JSON.parse(localStorage.getItem('portfolio-todos')) || [];
+    const todos = JSON.parse(localStorage.getItem('portfolio-todos') || '[]');
     renderTodos();
 
     // Ajouter un todo
@@ -53,24 +57,49 @@ function initTodoList() {
 
     // Rendre la liste
     function renderTodos() {
-        todoList.innerHTML = '';
+        todoList.replaceChildren();
         if (todos.length === 0) {
-            todoList.innerHTML = '<li class="todo-empty">Aucune tâche. Ajoutez-en une !</li>';
+            const emptyMessage = document.createElement('li');
+            emptyMessage.className = 'todo-empty';
+            emptyMessage.textContent = translate('demos.todo.empty');
+            todoList.appendChild(emptyMessage);
             return;
         }
 
         todos.forEach(todo => {
             const li = document.createElement('li');
             li.className = `todo-item ${todo.completed ? 'completed' : ''}`;
-            li.innerHTML = `
-                <span class="todo-checkbox" onclick="toggleTodoDemo(${todo.id})">
-                    <i class="fas fa-${todo.completed ? 'check-square' : 'square'}"></i>
-                </span>
-                <span class="todo-text">${todo.text}</span>
-                <span class="todo-delete" onclick="deleteTodoDemo(${todo.id})">
-                    <i class="fas fa-trash"></i>
-                </span>
-            `;
+
+            const checkbox = document.createElement('button');
+            checkbox.type = 'button';
+            checkbox.className = 'todo-checkbox';
+            checkbox.setAttribute(
+                'aria-label',
+                translate(todo.completed ? 'demos.todo.reopen' : 'demos.todo.complete', { text: todo.text })
+            );
+            checkbox.addEventListener('click', () => toggleTodo(todo.id));
+
+            const checkboxIcon = document.createElement('i');
+            checkboxIcon.className = `fas fa-${todo.completed ? 'check-square' : 'square'}`;
+            checkboxIcon.setAttribute('aria-hidden', 'true');
+            checkbox.appendChild(checkboxIcon);
+
+            const text = document.createElement('span');
+            text.className = 'todo-text';
+            text.textContent = todo.text;
+
+            const deleteButton = document.createElement('button');
+            deleteButton.type = 'button';
+            deleteButton.className = 'todo-delete';
+            deleteButton.setAttribute('aria-label', translate('demos.todo.delete', { text: todo.text }));
+            deleteButton.addEventListener('click', () => deleteTodo(todo.id));
+
+            const deleteIcon = document.createElement('i');
+            deleteIcon.className = 'fas fa-trash';
+            deleteIcon.setAttribute('aria-hidden', 'true');
+            deleteButton.appendChild(deleteIcon);
+
+            li.append(checkbox, text, deleteButton);
             todoList.appendChild(li);
         });
     }
@@ -81,9 +110,7 @@ function initTodoList() {
         if (e.key === 'Enter') addTodo();
     });
 
-    // Exposé les fonctions pour onclick
-    window.toggleTodoDemo = toggleTodo;
-    window.deleteTodoDemo = deleteTodo;
+    document.addEventListener('portfolio:languagechange', renderTodos);
 }
 
 // ============================================
@@ -94,94 +121,140 @@ async function initGitHubStats() {
     if (!statsContainer) return;
 
     try {
-        statsContainer.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Chargement...</div>';
+        const loading = document.createElement('div');
+        loading.className = 'loading';
+        const loadingIcon = document.createElement('i');
+        loadingIcon.className = 'fas fa-spinner fa-spin';
+        loadingIcon.setAttribute('aria-hidden', 'true');
+        const loadingText = document.createElement('span');
+        loadingText.dataset.i18n = 'demos.github.loading';
+        loadingText.textContent = translate('demos.github.loading');
+        loading.append(loadingIcon, loadingText);
+        statsContainer.replaceChildren(loading);
 
         // Utiliser l'API GitHub (sans auth pour éviter les limites)
         const response = await fetch('https://api.github.com/users/MGShio');
+        if (!response.ok) {
+            throw new Error(`GitHub profile request failed with status ${response.status}`);
+        }
         const user = await response.json();
 
         // Récupérer les repos
         const reposResponse = await fetch('https://api.github.com/users/MGShio/repos?sort=updated&per_page=6');
+        if (!reposResponse.ok) {
+            throw new Error(`GitHub repositories request failed with status ${reposResponse.status}`);
+        }
         const repos = await reposResponse.json();
+        if (!Array.isArray(repos)) {
+            throw new Error('GitHub returned an invalid repository list');
+        }
 
         // Calculer les stats
         const totalStars = repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0);
-        const totalForks = repos.reduce((sum, repo) => sum + (repo.forks_count || 0), 0);
         const publicRepos = user.public_repos || repos.length;
 
-        // Languages (approximation à partir des repos)
-        const languages = {};
-        repos.forEach(repo => {
-            if (repo.language) {
-                languages[repo.language] = (languages[repo.language] || 0) + 1;
-            }
-        });
+        const statsGrid = document.createElement('div');
+        statsGrid.className = 'github-stats-grid';
 
-        // Créer le HTML
-        let html = `
-            <div class="github-stats-grid">
-                <div class="github-stat-card">
-                    <div class="github-avatar">
-                        <img src="${user.avatar_url}&s=100" alt="${user.login}">
-                    </div>
-                    <h4>${user.name || user.login}</h4>
-                    <p>@${user.login}</p>
-                </div>
+        const profileCard = document.createElement('div');
+        profileCard.className = 'github-stat-card';
+        const avatar = document.createElement('div');
+        avatar.className = 'github-avatar';
+        const avatarImage = document.createElement('img');
+        avatarImage.src = user.avatar_url;
+        avatarImage.dataset.i18nAlt = 'demos.github.avatar';
+        avatarImage.dataset.i18nLogin = user.login;
+        avatarImage.alt = translate('demos.github.avatar', { login: user.login });
+        avatar.appendChild(avatarImage);
+        const name = document.createElement('h4');
+        name.textContent = user.name || user.login;
+        const login = document.createElement('p');
+        login.textContent = `@${user.login}`;
+        profileCard.append(avatar, name, login);
+        statsGrid.appendChild(profileCard);
 
-                <div class="github-stat-card">
-                    <div class="stat-value">${publicRepos}</div>
-                    <div class="stat-label">Dépôts publics</div>
-                </div>
+        function appendStat(value, labelKey) {
+            const card = document.createElement('div');
+            card.className = 'github-stat-card';
+            const statValue = document.createElement('div');
+            statValue.className = 'stat-value';
+            statValue.textContent = value;
+            const statLabel = document.createElement('div');
+            statLabel.className = 'stat-label';
+            statLabel.dataset.i18n = labelKey;
+            statLabel.textContent = translate(labelKey);
+            card.append(statValue, statLabel);
+            statsGrid.appendChild(card);
+        }
 
-                <div class="github-stat-card">
-                    <div class="stat-value">${user.followers || 0}</div>
-                    <div class="stat-label">Abonnés</div>
-                </div>
+        appendStat(publicRepos, 'demos.github.repositories');
+        appendStat(user.followers || 0, 'demos.github.followers');
+        appendStat(totalStars, 'demos.github.stars');
 
-                <div class="github-stat-card">
-                    <div class="stat-value">${totalStars}</div>
-                    <div class="stat-label">Stars totales</div>
-                </div>
-            </div>
-
-            <div class="github-repos">
-                <h5>Derniers projets mis à jour :</h5>
-                <ul>
-        `;
+        const reposSection = document.createElement('div');
+        reposSection.className = 'github-repos';
+        const reposHeading = document.createElement('h5');
+        reposHeading.dataset.i18n = 'demos.github.latest';
+        reposHeading.textContent = translate('demos.github.latest');
+        const reposList = document.createElement('ul');
 
         repos.slice(0, 4).forEach(repo => {
-            html += `
-                <li>
-                    <a href="${repo.html_url}" target="_blank">
-                        <span class="repo-name">${repo.name}</span>
-                        <span class="repo-meta">
-                            ${repo.language ? `<span class="repo-language">${repo.language}</span>` : ''}
-                            <span class="repo-stars"><i class="fas fa-star"></i> ${repo.stargazers_count || 0}</span>
-                        </span>
-                    </a>
-                </li>
-            `;
+            const item = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = repo.html_url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+
+            const repoName = document.createElement('span');
+            repoName.className = 'repo-name';
+            repoName.textContent = repo.name;
+            const repoMeta = document.createElement('span');
+            repoMeta.className = 'repo-meta';
+            if (repo.language) {
+                const language = document.createElement('span');
+                language.className = 'repo-language';
+                language.textContent = repo.language;
+                repoMeta.appendChild(language);
+            }
+
+            const stars = document.createElement('span');
+            stars.className = 'repo-stars';
+            const starIcon = document.createElement('i');
+            starIcon.className = 'fas fa-star';
+            starIcon.setAttribute('aria-hidden', 'true');
+            stars.append(starIcon, document.createTextNode(` ${repo.stargazers_count || 0}`));
+            repoMeta.appendChild(stars);
+            link.append(repoName, repoMeta);
+            item.appendChild(link);
+            reposList.appendChild(item);
         });
 
-        html += `
-                </ul>
-                <a href="https://github.com/MGShio" target="_blank" class="btn btn-default">
-                    <i class="fab fa-github"></i> Voir tous mes dépôts
-                </a>
-            </div>
-        `;
-
-        statsContainer.innerHTML = html;
+        const profileLink = document.createElement('a');
+        profileLink.href = 'https://github.com/MGShio';
+        profileLink.target = '_blank';
+        profileLink.rel = 'noopener noreferrer';
+        profileLink.className = 'btn btn-default';
+        profileLink.dataset.i18n = 'demos.github.all';
+        profileLink.textContent = translate('demos.github.all');
+        reposSection.append(reposHeading, reposList, profileLink);
+        statsContainer.replaceChildren(statsGrid, reposSection);
 
     } catch (error) {
         console.error('Erreur GitHub API:', error);
-        statsContainer.innerHTML = `
-            <div class="error">
-                <i class="fas fa-exclamation-triangle"></i>
-                <p>Impossible de charger les stats GitHub (limite API atteinte).</p>
-                <p><a href="https://github.com/MGShio" target="_blank">Voir mon profil GitHub</a></p>
-            </div>
-        `;
+        const errorMessage = document.createElement('div');
+        errorMessage.className = 'error';
+        const errorIcon = document.createElement('i');
+        errorIcon.className = 'fas fa-exclamation-triangle';
+        errorIcon.setAttribute('aria-hidden', 'true');
+        const message = document.createElement('p');
+        message.dataset.i18n = 'demos.github.error';
+        message.textContent = translate('demos.github.error');
+        const profileLink = document.createElement('a');
+        profileLink.href = 'https://github.com/MGShio';
+        profileLink.dataset.i18n = 'demos.github.profile';
+        profileLink.textContent = translate('demos.github.profile');
+        errorMessage.append(errorIcon, message, profileLink);
+        statsContainer.replaceChildren(errorMessage);
     }
 }
 
@@ -255,11 +328,8 @@ function initTypewriter() {
 // INITIALISATION
 // ============================================
 document.addEventListener('DOMContentLoaded', () => {
-    // Attendre que fullPage ait fini de charger
-    setTimeout(() => {
-        initTodoList();
-        initGitHubStats();
-        initCubeAnimation();
-        initTypewriter();
-    }, 1000);
+    initTodoList();
+    initGitHubStats();
+    initCubeAnimation();
+    initTypewriter();
 });

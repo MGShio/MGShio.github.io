@@ -3,13 +3,10 @@
 	<head>
 		<meta charset="utf-8">
 
-		<title>Portfolio - Maxence GUENAOU - Développeur Full Stack</title>
-		<meta name="keywords" content="Full Stack, JavaScript, TypeScript, React, Next.js, Node.js, Express, MongoDB, Prisma, PostgreSQL, PHP, MVC, HTML5, CSS3, SEO, WordPress">
-		<meta name="description" content="Développeur Full Stack - Création d'applications web complètes (front-end & back-end) avec React, Next.js, Node.js, Express, TypeScript et bases de données">
+		<title>Maxence Guenaou | Développeur full stack junior</title>
+		<meta name="description" content="Maxence Guenaou, développeur full stack junior à Caen. Découvrez ses projets web réalisés avec React, Next.js, TypeScript, Node.js, Express et PostgreSQL.">
         <meta name="author" content="Guenaou Maxence">
         
-		<meta http-equiv="X-UA-Compatible" content="IE=Edge">
-		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 
 		<!-- animate -->
@@ -19,9 +16,7 @@
 		<!-- font-awesome -->
 		<link rel="stylesheet" href="css/font-awesome.min.css">
 		<!-- google font -->
-		<link href='http://fonts.googleapis.com/css?family=Raleway:400,300,700,800' rel='stylesheet' type='text/css'>
-		<!-- fullpage -->
-		<link rel="stylesheet" href="css/jquery.fullPage.css">
+		<link href="https://fonts.googleapis.com/css?family=Raleway:400,300,700,800" rel="stylesheet" type="text/css">
 		<!-- custom -->
 		<link rel="stylesheet" href="css/style.css">
 		<!-- demos -->
@@ -32,19 +27,26 @@
 	</head>
 	<body>
 
-	<div id="fullpage">
-
 		<!-- start home -->
 		<div id="home" class="section">
+			<button id="language-toggle" class="language-toggle" type="button" aria-label="Passer le site en anglais" aria-pressed="false">
+				<span data-language-option="fr" class="is-active">FR</span>
+				<span aria-hidden="true"> | </span>
+				<span data-language-option="en">ENG</span>
+			</button>
 			<div class="container">
 				<div class="row">
 					<div class="col-md-2"></div>
 					<div class="col-md-8 wow fadeIn" data-wow-delay="0.9s">
-						<h3>Développeur Full Stack - Maxence GUENAOU</h3>
-						<h1>PORTFOLIO</h1>
-						<h2 class="rotate">React & Next.js, Node.js & Express, TypeScript, PostgreSQL & MongoDB, PHP & MVC</h2>
-						<p>Développement d'applications web complètes, du front-end au back-end, avec des solutions modernes et performantes.</p>
-						<a href="#work" class="btn btn-default smoothScroll wow fadeInUp" data-wow-delay="1s">C'est parti !</a>
+						<h1>Maxence Guenaou</h1>
+						<h2 data-i18n="hero.role">Développeur full stack junior</h2>
+						<p class="rotate">React & Next.js, Node.js & Express, TypeScript, PostgreSQL & MongoDB, PHP & MVC</p>
+						<p data-i18n="hero.intro">Je conçois des applications web de bout en bout et je recherche un poste de développeur full stack junior pour contribuer à des projets concrets au sein d'une équipe.</p>
+						<div class="home-actions">
+							<a href="#portfolio" class="btn btn-default smoothScroll wow fadeInUp" data-wow-delay="1s" data-i18n="hero.projects">Voir mes projets</a>
+							<a href="#contact" class="btn btn-default smoothScroll wow fadeInUp" data-wow-delay="1s" data-i18n="hero.contact">Me contacter</a>
+							<a href="https://www.linkedin.com/in/maxence-guenaou-30856a328/" class="btn btn-default wow fadeInUp" data-wow-delay="1s" target="_blank" rel="noopener noreferrer" data-i18n="hero.linkedin">Profil LinkedIn</a>
+						</div>
 					</div>
 					<div class="col-md-2"></div>
 				</div>
@@ -57,7 +59,7 @@
 			<div class="container">
 				<div class="row">
 					<div class="col-md-12 wow bounce">
-						<h2>Ce que je propose</h2>
+						<h2 data-i18n="work.title">Ce que je propose</h2>
 					</div>
 				</div>  
 				
@@ -68,8 +70,8 @@
 								<i class="fa fa-laptop"></i>
 							</div>
 							<div class="media-body">
-								<h3 class="media-heading">Responsive Mobile</h3>
-								<p>Un site web compatible Mobile et tablette pour une visibilité maximale.</p>
+								<h3 class="media-heading" data-i18n="work.responsive.title">Sites web adaptatifs</h3>
+								<p data-i18n="work.responsive.description">Des interfaces qui s'adaptent aux mobiles, aux tablettes et aux ordinateurs.</p>
 							</div>
 						</div>
 					</div>
@@ -80,8 +82,8 @@
 								<i class="fa fa-link"></i>
 							</div>
 							<div class="media-body">
-								<h3 class="media-heading">SEO</h3>
-								<p>Mettre l'accent sur le référencement naturel pour une visibilité efficace sur le long terme.</p>
+								<h3 class="media-heading" data-i18n="work.seo.title">Référencement naturel</h3>
+								<p data-i18n="work.seo.description">Optimisation des pages et des contenus pour améliorer leur visibilité sur les moteurs de recherche.</p>
 							</div>
 						</div>
 					</div>
@@ -92,8 +94,8 @@
 								<i class="fa fa-paper-plane"></i>
 							</div>
 							<div class="media-body">
-								<h3 class="media-heading">Gestion sur le long terme</h3>
-								<p>Gestion de votre site web sur le long terme avec modification possible à tout moment.</p>
+								<h3 class="media-heading" data-i18n="work.followup.title">Suivi et évolutions</h3>
+								<p data-i18n="work.followup.description">Maintenance et évolutions du site selon les besoins du projet.</p>
 							</div>
 						</div>
 					</div>
@@ -106,8 +108,8 @@
 								<i class="fas fa-server"></i>
 							</div>
 							<div class="media-body">
-								<h3 class="media-heading">Back-end & API</h3>
-								<p>Développement de serveurs avec Node.js/Express, création d'API REST, gestion de bases de données.</p>
+								<h3 class="media-heading" data-i18n="work.backend.title">Back-end et API</h3>
+								<p data-i18n="work.backend.description">Développement de serveurs et d'API REST avec Node.js et Express, ainsi qu'en PHP selon le projet.</p>
 							</div>
 						</div>
 					</div>
@@ -118,8 +120,8 @@
 								<i class="fas fa-database"></i>
 							</div>
 							<div class="media-body">
-								<h3 class="media-heading">Bases de données</h3>
-								<p>Conception et gestion de bases de données relationnelles (PostgreSQL) et NoSQL (MongoDB) avec Prisma et Mongoose.</p>
+								<h3 class="media-heading" data-i18n="work.database.title">Bases de données</h3>
+								<p data-i18n="work.database.description">Conception et gestion de bases de données PostgreSQL et MongoDB avec Prisma ou Mongoose.</p>
 							</div>
 						</div>
 					</div>
@@ -130,8 +132,8 @@
 								<i class="fas fa-code"></i>
 							</div>
 							<div class="media-body">
-								<h3 class="media-heading">Applications Full Stack</h3>
-								<p>Création d'applications complètes avec React/Next.js en front-end et Node.js/Express en back-end, avec TypeScript.</p>
+								<h3 class="media-heading" data-i18n="work.fullstack.title">Applications full stack</h3>
+								<p data-i18n="work.fullstack.description">Développement d'applications complètes avec React ou Next.js, Node.js, Express et TypeScript.</p>
 							</div>
 						</div>
 					</div>
@@ -145,48 +147,52 @@
 			<div class="container">
 				<div class="row">
 					<div class="col-md-6 col-xs-11 wow fadeInLeft" data-wow-delay="0.9s">
-						<h2>Compétences</h2>
-						<h4>Développeur Full Stack</h4>
-						<p>La formation développeur full stack me permet la création ainsi que la gestion de site web et d'applications de A à Z, de la conception à la réalisation, ainsi que la mise en production.</p>
-						<p>Formation prise auprès du Greta de Normandie en partenariat avec OpenClassrooms sous forme de mise en pratique et création de plusieurs sites web et applications afin d'appliquer mes compétences.</p>
+						<h2 data-i18n="about.title">À propos</h2>
+						<h3 class="about-subtitle" data-i18n="about.role">Développeur full stack junior</h3>
+						<p data-i18n="about.description">Formé au développement full stack par le Greta de Normandie, en partenariat avec OpenClassrooms, j'ai réalisé plusieurs projets web couvrant la conception et le développement d'applications.</p>
+						<p data-i18n="about.experience">Ces projets m'ont permis de pratiquer le développement front-end, l'intégration d'API et la gestion des données.</p>
 					</div>
 					<div class="col-md-6 col-xs-11 wow fadeInRight" data-wow-delay="0.9s">
-						<span class="text-top">Web Design <small>95%</small></span>
-							<div class="progress">
-								<div class="progress-bar progress-bar-danger" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" style="width: 95%;"></div>
-							</div>
-						<span>JavaScript & React <small>90%</small></span>
-							<div class="progress">
-								<div class="progress-bar progress-bar-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" style="width: 90%;"></div>
-							</div>
-						<span>TypeScript & Next.js <small>85%</small></span>
-							<div class="progress">
-								<div class="progress-bar progress-bar-danger" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" style="width: 85%;"></div>
-							</div>
-						<span>Node.js & Express <small>85%</small></span>
-							<div class="progress">
-								<div class="progress-bar progress-bar-danger" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" style="width: 85%;"></div>
-							</div>
-						<span>PostgreSQL & Prisma <small>80%</small></span>
-							<div class="progress">
-								<div class="progress-bar progress-bar-danger" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="width: 80%;"></div>
-							</div>
-						<span>MongoDB & Mongoose <small>80%</small></span>
-							<div class="progress">
-								<div class="progress-bar progress-bar-danger" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="width: 80%;"></div>
-							</div>
-						<span>PHP & MVC <small>75%</small></span>
-							<div class="progress">
-								<div class="progress-bar progress-bar-danger" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 75%;"></div>
-							</div>
-						<span>HTML5 & CSS3 <small>95%</small></span>
-							<div class="progress">
-								<div class="progress-bar progress-bar-danger" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" style="width: 95%;"></div>
-							</div>
-						<span>SEO & WordPress <small>90%</small></span>
-							<div class="progress">
-								<div class="progress-bar progress-bar-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" style="width: 90%;"></div>
-							</div>
+						<h3 class="about-subtitle" data-i18n="skills.title">Technologies pratiquées</h3>
+						<div class="skill-group">
+							<h4 data-i18n="skills.frontend">Front-end</h4>
+							<ul class="skill-list">
+								<li>JavaScript</li>
+								<li>TypeScript</li>
+								<li>React</li>
+								<li>Next.js</li>
+								<li>HTML5</li>
+								<li>CSS3</li>
+							</ul>
+						</div>
+						<div class="skill-group">
+							<h4 data-i18n="skills.backend">Back-end</h4>
+							<ul class="skill-list">
+								<li>Node.js</li>
+								<li>Express</li>
+								<li>API REST</li>
+								<li>PHP</li>
+								<li>MVC</li>
+							</ul>
+						</div>
+						<div class="skill-group">
+							<h4 data-i18n="skills.databases">Bases de données</h4>
+							<ul class="skill-list">
+								<li>PostgreSQL</li>
+								<li>Prisma</li>
+								<li>MongoDB</li>
+								<li>Mongoose</li>
+							</ul>
+						</div>
+						<div class="skill-group">
+							<h4 data-i18n="skills.other">Outils et autres pratiques</h4>
+							<ul class="skill-list">
+								<li data-i18n="skills.git">Git et GitHub</li>
+								<li>WordPress</li>
+								<li data-i18n="skills.seo">Référencement naturel</li>
+								<li>Responsive design</li>
+							</ul>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -195,129 +201,116 @@
 
 		<!-- start portfolio -->
 		<div id="portfolio" class="section">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-12">
-					<h2 class="wow bounce">PORTFOLIO</h2>
-				</div>
-				<div class="col-md-4 col-xs-6 wow fadeIn" data-wow-delay="0.6s">
-					<div class="portfolio-thumb">
-						<a href="https://smkart50.fr" target="_blank">
-						    <img src="images/homesmkart50.png" class="img-responsive" alt="portfolio img">
-						</a>
-						<div class="portfolio-overlay">
-							<h4 href="https://smkart50.fr" class="btn btn-default smoothScroll wow fadeInUp">Wordpress - SEO - Smkart#50</h4>
-							<h5>Sportmotos#50</h5>
-							<h5>Un site wordpress dont j'ai repris l'administration depuis plus d'un an, avec une optimisation SEO faite via les compétences OpenClassrooms</h5>
+			<div class="container">
+				<div class="row">
+					<div class="col-md-12">
+						<h2 class="wow bounce" data-i18n="portfolio.title">Projets sélectionnés</h2>
+					</div>
+					<div class="col-md-4 col-xs-6 wow fadeIn" data-wow-delay="0.6s">
+						<div class="portfolio-thumb">
+							<a href="https://smkart50.fr" target="_blank" rel="noopener noreferrer">
+							    <img src="images/homesmkart50.png" class="img-responsive" alt="Aperçu du site Smkart50" data-i18n-alt="project.smkart.alt">
+							</a>
+							<div class="portfolio-overlay">
+								<h4 data-i18n="project.smkart.title">WordPress - Référencement naturel - Smkart#50</h4>
+								<h5 data-i18n="project.smkart.client">Sportmotos#50</h5>
+								<h5 data-i18n="project.smkart.description">Administration du site WordPress et optimisations du référencement naturel depuis plus d'un an.</h5>
+							</div>
 						</div>
 					</div>
-				</div>
-				<div class="col-md-4 col-xs-6 wow fadeIn" data-wow-delay="0.6s">
-					<div class="portfolio-thumb">
-						<a href="https://github.com/MGShio/ReactOC" target="_blank">
-						    <img src="images/appartementkasa.png" class="img-responsive" alt="portfolio img">
-						</a>
-						<div class="portfolio-overlay">
-							<h4 href="https://github.com/MGShio/ReactOC" class="btn btn-default smoothScroll wow fadeInUp">React - Kasa</h4>
-							<h5>OpenClassrooms</h5>
-							<h5>Application React avec React Router pour une expérience utilisateur moderne. Animation CSS, Interface Web avec Sass.
-								<br>Problématique: fonctionnement router et initialisation
-							</h5>
+					<div class="col-md-4 col-xs-6 wow fadeIn" data-wow-delay="0.6s">
+						<div class="portfolio-thumb">
+							<a href="https://github.com/MGShio/ReactOC" target="_blank" rel="noopener noreferrer">
+							    <img src="images/appartementkasa.png" class="img-responsive" alt="Aperçu de l’application Kasa" data-i18n-alt="project.kasa.alt">
+							</a>
+							<div class="portfolio-overlay">
+								<h4 data-i18n="project.kasa.title">React - Kasa</h4>
+								<h5>OpenClassrooms</h5>
+								<h5 data-i18n="project.kasa.description">Interface de location développée avec React et React Router, avec animations CSS et styles Sass.</h5>
+							</div>
 						</div>
 					</div>
-				</div>
-				<div class="col-md-4 col-xs-6 wow fadeIn" data-wow-delay="0.6s">
-					<div class="portfolio-thumb">
-						<a href="https://github.com/MGShio/OpenClassroom" target="_blank">
-						    <img src="images/homebooki.png" class="img-responsive" alt="portfolio img">
-						</a>
-						<div class="portfolio-overlay">
-							<h4 href="https://github.com/MGShio/OpenClassroom" class="btn btn-default smoothScroll wow fadeInUp">Html5 - CSS - Booki</h4>
-							<h5>OpenClassrooms</h5>
-							<h5>Création de la page d'accueil d'une agence de voyage en HTML et CSS.
-								<br>Responsive HTML CSS, Initialisation github
-								<br>Problématique: première prise en main dans le coding
-							</h5>
+					<div class="col-md-4 col-xs-6 wow fadeIn" data-wow-delay="0.6s">
+						<div class="portfolio-thumb">
+							<a href="https://github.com/MGShio/OpenClassroom" target="_blank" rel="noopener noreferrer">
+							    <img src="images/homebooki.png" class="img-responsive" alt="Aperçu du site Booki" data-i18n-alt="project.booki.alt">
+							</a>
+							<div class="portfolio-overlay">
+								<h4 data-i18n="project.booki.title">HTML et CSS - Booki</h4>
+								<h5>OpenClassrooms</h5>
+								<h5 data-i18n="project.booki.description">Intégration responsive d'une maquette de site d'agence de voyage en HTML et CSS, avec gestion du code source sous Git.</h5>
+							</div>
 						</div>
 					</div>
-				</div>
 
-				<div class="col-md-6 col-xs-6 wow fadeIn" data-wow-delay="0.9s">
-					<div class="portfolio-thumb">
-						<a href="https://github.com/MGShio/Bluel-Openclassroom" target="_blank">
-						    <img src="images/homesophiebluel.png" class="img-responsive" alt="portfolio img">
-						</a>
-						<div class="portfolio-overlay">
-							<h4 href="https://github.com/MGShio/Bluel-Openclassroom" class="btn btn-default smoothScroll wow fadeInUp">JavaScript - API - Sophie Bluel</h4>
-							<h5>OpenClassrooms</h5>
-							<h5>Page web dynamique pour une architecte d'intérieur en JavaScript avec communication API.
-								<br>Événements utilisateur avec JavaScript, Manipulation DOM, Json
-								<br>Problématique: récupération de données Json
-							</h5>
+					<div class="col-md-6 col-xs-6 wow fadeIn" data-wow-delay="0.9s">
+						<div class="portfolio-thumb">
+							<a href="https://github.com/MGShio/Bluel-Openclassroom" target="_blank" rel="noopener noreferrer">
+							    <img src="images/homesophiebluel.png" class="img-responsive" alt="Aperçu du site de Sophie Bluel" data-i18n-alt="project.sophie.alt">
+							</a>
+							<div class="portfolio-overlay">
+								<h4 class="btn btn-default">JavaScript - API - Sophie Bluel</h4>
+								<h5>OpenClassrooms</h5>
+								<h5 data-i18n="project.sophie.description">Page dynamique pour une architecte d'intérieur : intégration d'une API, manipulation du DOM et traitement des données JSON en JavaScript.</h5>
+							</div>
 						</div>
 					</div>
-				</div>
 
-				<div class="col-md-6 col-xs-6 wow fadeIn" data-wow-delay="0.9s">
-					<div class="portfolio-thumb">
-						<a href="https://normandyoffroad.fr" target="_blank">
-						    <img src="images/homenormandyoffroad.png" class="img-responsive" alt="portfolio img">
-						</a>
-						<div class="portfolio-overlay">
-							<h4 href="https://normandyoffroad.fr" class="btn btn-default smoothScroll wow fadeInUp">Wordpress - SEO - NormandyOffRoad</h4>
-							<h5>Sportmotos#50</h5>
-							<h5>Création complète d'un site WordPress pour une entreprise de location de circuits.
-								<br>Fiches clients, fonction de réservation et de paiement
-							</h5>
+					<div class="col-md-6 col-xs-6 wow fadeIn" data-wow-delay="0.9s">
+						<div class="portfolio-thumb">
+							<a href="https://normandyoffroad.fr" target="_blank" rel="noopener noreferrer">
+							    <img src="images/homenormandyoffroad.png" class="img-responsive" alt="Aperçu du site NormandyOffRoad" data-i18n-alt="project.normandy.alt">
+							</a>
+							<div class="portfolio-overlay">
+								<h4 data-i18n="project.normandy.title">WordPress - NormandyOffRoad</h4>
+								<h5 data-i18n="project.normandy.client">Sportmotos#50</h5>
+								<h5 data-i18n="project.normandy.description">Création d'un site WordPress pour une entreprise de location de circuits, avec fiches clients et parcours de réservation et de paiement.</h5>
+							</div>
 						</div>
 					</div>
-				</div>
 
-				<!-- NOUVEAUX PROJETS FULL STACK -->
-				<div class="col-md-4 col-xs-6 wow fadeIn" data-wow-delay="1.2s">
-					<div class="portfolio-thumb">
-						<a href="https://github.com/MGShio/Projet7_SaaS_Gestion_Taches" target="_blank">
-						    <img src="images/saas-gestion-taches.svg" class="img-responsive" alt="SaaS Gestion de Tâches">
-						</a>
-						<div class="portfolio-overlay">
-							<h4>Next.js - Node.js - SaaS Gestion de Tâches</h4>
-							<h5>OpenClassrooms - Projet 7</h5>
-							<h5>Application SaaS complète avec Next.js (front), Node.js/Express (back), TypeScript, Prisma et PostgreSQL. Authentification JWT, gestion d'abonnements (Stripe), dashboard utilisateur.
-							</h5>
+					<!-- NOUVEAUX PROJETS FULL STACK -->
+					<div class="col-md-4 col-xs-6 wow fadeIn" data-wow-delay="1.2s">
+						<div class="portfolio-thumb">
+							<a href="https://github.com/MGShio/Projet7_SaaS_Gestion_Taches" target="_blank" rel="noopener noreferrer">
+							    <img src="images/saas-gestion-taches.svg" class="img-responsive" alt="Aperçu du SaaS de gestion de tâches" data-i18n-alt="project.saas.alt">
+							</a>
+							<div class="portfolio-overlay">
+								<h4 data-i18n="project.saas.title">Next.js - Node.js - SaaS Gestion de Tâches</h4>
+								<h5 data-i18n="project.saas.school">OpenClassrooms - Projet 7</h5>
+								<h5 data-i18n="project.saas.description">Application SaaS full stack avec Next.js, Node.js/Express, TypeScript, Prisma et PostgreSQL. Authentification JWT, abonnements Stripe et tableau de bord utilisateur.</h5>
+							</div>
 						</div>
 					</div>
-				</div>
 
-				<div class="col-md-4 col-xs-6 wow fadeIn" data-wow-delay="1.2s">
-					<div class="portfolio-thumb">
-						<a href="https://github.com/MGShio/Projet8_Plateforme_Reservation" target="_blank">
-						    <img src="images/plateforme-reservation.svg" class="img-responsive" alt="Plateforme de Réservation">
-						</a>
-						<div class="portfolio-overlay">
-							<h4>React - Next.js - Plateforme de Réservation</h4>
-							<h5>OpenClassrooms - Projet 8</h5>
-							<h5>Plateforme de réservation d'hébergements avec React, Next.js, TypeScript. Gestion des réservations, calendrier interactif, système de paiement sécurisé.
-							</h5>
+					<div class="col-md-4 col-xs-6 wow fadeIn" data-wow-delay="1.2s">
+						<div class="portfolio-thumb">
+							<a href="https://github.com/MGShio/Projet8_Plateforme_Reservation" target="_blank" rel="noopener noreferrer">
+							    <img src="images/plateforme-reservation.svg" class="img-responsive" alt="Aperçu de la plateforme de réservation" data-i18n-alt="project.booking.alt">
+							</a>
+							<div class="portfolio-overlay">
+								<h4 data-i18n="project.booking.title">React - Next.js - Plateforme de réservation</h4>
+								<h5 data-i18n="project.booking.school">OpenClassrooms - Projet 8</h5>
+								<h5 data-i18n="project.booking.description">Plateforme de réservation d'hébergements avec React, Next.js et TypeScript, calendrier interactif et paiement sécurisé.</h5>
+							</div>
 						</div>
 					</div>
-				</div>
 
-				<div class="col-md-4 col-xs-6 wow fadeIn" data-wow-delay="1.2s">
-					<div class="portfolio-thumb">
-						<a href="https://github.com/MGShio/Projet3-MVC-PHP" target="_blank">
-						    <img src="images/php-mvc.svg" class="img-responsive" alt="PHP MVC">
-						</a>
-						<div class="portfolio-overlay">
-							<h4>PHP - MVC - Todo & Co</h4>
-							<h5>OpenClassrooms - Projet 3</h5>
-							<h5>Application de gestion de tâches développée en PHP avec architecture MVC. Gestions des utilisateurs, des tâches, authentification et autorisations.
-							</h5>
+					<div class="col-md-4 col-xs-6 wow fadeIn" data-wow-delay="1.2s">
+						<div class="portfolio-thumb">
+							<a href="https://github.com/MGShio/Projet3-MVC-PHP" target="_blank" rel="noopener noreferrer">
+							    <img src="images/php-mvc.svg" class="img-responsive" alt="Aperçu du projet PHP Todo &amp; Co" data-i18n-alt="project.php.alt">
+							</a>
+							<div class="portfolio-overlay">
+								<h4 data-i18n="project.php.title">PHP - MVC - Todo &amp; Co</h4>
+								<h5 data-i18n="project.php.school">OpenClassrooms - Projet 3</h5>
+								<h5 data-i18n="project.php.description">Application de gestion de tâches en PHP et MVC : gestion des utilisateurs et des tâches, authentification et contrôle des autorisations.</h5>
+							</div>
 						</div>
 					</div>
 				</div>
 			</div>
 		</div>
-	</div>
 		<!-- end portfolio -->
 
 		<!-- start demos -->
@@ -325,7 +318,7 @@
 			<div class="container">
 				<div class="row">
 					<div class="col-md-12 wow bounce">
-						<h2>Démonstrations Techniques</h2>
+						<h2 data-i18n="demos.title">Démonstrations techniques</h2>
 					</div>
 				</div>
 
@@ -333,15 +326,15 @@
 				<div class="row">
 					<div class="col-md-6 col-xs-12 wow fadeInUp" data-wow-delay="0.6s">
 						<div class="demo-card">
-							<h3><i class="fab fa-js-square"></i> JavaScript - Todo List Interactive</h3>
+							<h3><i class="fab fa-js-square"></i> <span data-i18n="demos.todo.title">JavaScript - Liste de tâches interactive</span></h3>
 							<div class="demo-content">
-								<div style="display: flex; gap: 10px;">
-									<input type="text" id="todo-input" placeholder="Ajouter une tâche">
-									<button id="todo-add">Ajouter</button>
+								<div class="todo-controls">
+									<input type="text" id="todo-input" placeholder="Ajouter une tâche" aria-label="Nouvelle tâche" data-i18n-placeholder="demos.todo.placeholder" data-i18n-aria-label="demos.todo.inputLabel">
+									<button id="todo-add" data-i18n="demos.todo.add">Ajouter</button>
 								</div>
-								<ul id="todo-list"></ul>
+								<ul id="todo-list" aria-label="Liste des tâches" data-i18n-aria-label="demos.todo.list"></ul>
 								<p style="margin-top: 15px; color: #999; font-size: 14px;">
-									<i class="fas fa-info-circle"></i> Démonstration de manipulation du DOM, gestion d'état et localStorage avec JavaScript pur.
+									<i class="fas fa-info-circle"></i> <span data-i18n="demos.todo.description">Exemple de manipulation du DOM et de persistance des tâches avec localStorage en JavaScript.</span>
 								</p>
 							</div>
 						</div>
@@ -350,9 +343,9 @@
 					<!-- Demo: GitHub Stats -->
 					<div class="col-md-6 col-xs-12 wow fadeInUp" data-wow-delay="0.9s">
 						<div class="demo-card">
-							<h3><i class="fab fa-github"></i> Fetch API - Mes Stats GitHub</h3>
+							<h3><i class="fab fa-github"></i> <span data-i18n="demos.github.title">API Fetch - Statistiques GitHub</span></h3>
 							<div class="demo-content" id="github-stats">
-								<div class="loading"><i class="fas fa-spinner fa-spin"></i> Chargement des données...</div>
+								<div class="loading"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="demos.github.loading">Chargement des données…</span></div>
 							</div>
 						</div>
 					</div>
@@ -362,13 +355,13 @@
 				<div class="row">
 					<div class="col-md-6 col-xs-12 wow fadeInUp" data-wow-delay="1.2s">
 						<div class="demo-card">
-							<h3><i class="fas fa-cube"></i> CSS 3D - Cube de Compétences</h3>
+							<h3><i class="fas fa-cube"></i> <span data-i18n="demos.cube.title">CSS 3D - Cube de compétences</span></h3>
 							<div class="demo-content">
 								<div class="cube-container">
 									<div class="cube-3d"></div>
 								</div>
 								<p style="margin-top: 15px; color: #999; font-size: 14px;">
-									<i class="fas fa-info-circle"></i> Animation CSS 3D pure avec transform-style: preserve-3d et keyframes.
+									<i class="fas fa-info-circle"></i> <span data-i18n="demos.cube.description">Animation CSS 3D avec transform-style: preserve-3d et des étapes clés.</span>
 								</p>
 							</div>
 						</div>
@@ -377,11 +370,11 @@
 					<!-- Demo: Typewriter -->
 					<div class="col-md-6 col-xs-12 wow fadeInUp" data-wow-delay="1.2s">
 						<div class="demo-card">
-							<h3><i class="fas fa-keyboard"></i> TypeScript - Effet Machine à Écrire</h3>
+							<h3><i class="fas fa-keyboard"></i> <span data-i18n="demos.typewriter.title">Effet machine à écrire</span></h3>
 							<div class="demo-content typewriter-container">
 								<span id="typewriter-skills"></span>
 								<p style="margin-top: 15px; color: #999; font-size: 14px;">
-									<i class="fas fa-info-circle"></i> Démonstration de manipulation de strings et animations JavaScript.
+									<i class="fas fa-info-circle"></i> <span data-i18n="demos.typewriter.description">Exemple de manipulation de chaînes de caractères avec JavaScript.</span>
 								</p>
 							</div>
 						</div>
@@ -397,19 +390,22 @@
 				<div class="row">
 					<div class="col-lg-5 col-lg-offset-1 col-md-6 wow fadeInUp" data-wow-delay="0.6s">
 						<address>
-							<p class="contact-title">CONTACT</p>
-							<p><i class="fa fa-phone"></i> 07.70.89.22.00</p>
-							<p><i class="fa fa-envelope-o"></i> guenaoumaxence@gmail.com</p>
-							<p><i class="fa fa-map-marker"></i> Caen</p>
+							<h2 class="contact-title" data-i18n="contact.title">Contact</h2>
+							<p><i class="fa fa-phone" aria-hidden="true"></i> <a href="tel:+33770892200">07.70.89.22.00</a></p>
+							<p><i class="fa fa-envelope-o" aria-hidden="true"></i> <a href="mailto:guenaoumaxence@gmail.com">guenaoumaxence@gmail.com</a></p>
+							<p><i class="fa fa-map-marker"></i> <span data-i18n="contact.city">Caen</span></p>
 						</address>
 					</div>
 					<div class="col-lg-6 col-md-6 col-xs-10 wow fadeInUp" data-wow-delay="0.6s">
-						<form role="form" method="post" action="https://formspree.io/f/mdknveaa">
-							<input name="name" type="text" class="form-control" id="name" placeholder="Votre Nom" required>
-							<input name="email" type="email" class="form-control" id="email" placeholder="Votre Mail" required>
-							<textarea name="message" rows="5" class="form-control" id="message" placeholder="Votre Message" required></textarea>
-							<input name="_subject" type="hidden" value="New Contact Form Submission">
-							<input type="submit" class="form-control" id="send" value="ENVOYER">
+						<form aria-label="Formulaire de contact" method="post" action="https://formspree.io/f/mdknveaa" data-i18n-aria-label="contact.form">
+							<label class="sr-only" for="name" data-i18n="contact.name">Votre nom</label>
+							<input name="name" type="text" class="form-control" id="name" placeholder="Votre nom" required data-i18n-placeholder="contact.name">
+							<label class="sr-only" for="email" data-i18n="contact.email">Votre adresse e-mail</label>
+							<input name="email" type="email" class="form-control" id="email" placeholder="Votre adresse e-mail" required data-i18n-placeholder="contact.email">
+							<label class="sr-only" for="message" data-i18n="contact.message">Votre message</label>
+							<textarea name="message" rows="5" class="form-control" id="message" placeholder="Votre message" required data-i18n-placeholder="contact.message"></textarea>
+							<input name="_subject" type="hidden" value="Nouveau message depuis le formulaire de contact" data-i18n-value="contact.subject">
+							<input type="submit" class="form-control" id="send" value="Envoyer" data-i18n-value="contact.submit">
 						</form>					
 					</div>
 					<div class="col-md-1 col-sm-1"></div>
@@ -423,12 +419,11 @@
 			<div class="container">
 				<div class="row">
 					<div class="col-md-12 wow fadeIn" data-wow-delay="0.9s">
-						<p></a></p>
 						<hr>
 						<ul class="social-icon">
-							<li><a href="https://github.com/MGShio" class="fab fa-github"></a></li>
-							<li><a href="https://www.linkedin.com/in/maxence-guenaou-30856a328" class="fab fa-linkedin-in"></a></li>
-							<li><a href="mailto:maxenceguenaou@yahoo.ca" class="fa fa-envelope-o"></a></li>
+							<li><a href="https://github.com/MGShio" class="fab fa-github" aria-label="Profil GitHub" data-i18n-aria-label="footer.github"></a></li>
+							<li><a href="https://www.linkedin.com/in/maxence-guenaou-30856a328" class="fab fa-linkedin-in" aria-label="Profil LinkedIn" data-i18n-aria-label="footer.linkedin"></a></li>
+							<li><a href="mailto:guenaoumaxence@gmail.com" class="fa fa-envelope-o" aria-label="Envoyer un e-mail" data-i18n-aria-label="footer.email"></a></li>
 						</ul>
 					</div>
 				</div>
@@ -436,20 +431,16 @@
 		</footer>
 		<!-- end footer -->
 
-	</div>
-
 		<!-- jQuery -->
 		<script src="js/jquery.js"></script>
 		<!-- bootstrap -->
 		<script src="js/bootstrap.min.js"></script>
-		<!-- fullpage -->
-		<script src="js/jquery.fullPage.js"></script>
 		<!-- smoothScroll -->
 		<script src="js/smoothscroll.js"></script>
-		<!-- wow -->
-		<script src="js/wow.min.js"></script>
 		<!-- text rotater -->
 		<script src="js/jquery.simple-text-rotator.js"></script>
+		<!-- language switcher -->
+		<script src="js/i18n.js"></script>
 		<!-- demos -->
 		<script src="js/demos.js"></script>
 		<!-- custom -->

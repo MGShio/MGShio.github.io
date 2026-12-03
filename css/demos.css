@@ -6,23 +6,28 @@
 #demos
     {
         background: #1a1a1a;
-        padding-top: 100px;
-        padding-bottom: 100px;
+        min-height: 100vh;
+        padding: 100px 0;
     }
+
 #demos h2
     {
         text-align: center;
         padding-bottom: 50px;
+        color: #ffffff;
     }
 
 .demo-card
     {
-        background: #2a2a2a;
+        background: rgba(42, 42, 42, 0.8);
         border-radius: 10px;
         padding: 30px;
         margin-bottom: 40px;
         box-shadow: 0 5px 20px rgba(0,0,0,0.3);
         transition: transform 0.4s ease, box-shadow 0.4s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
     }
 
 .demo-card:hover
@@ -49,9 +54,17 @@
 .demo-content
     {
         margin-top: 20px;
+        flex: 1;
     }
 
 /* Demo: Todo List */
+.todo-controls
+    {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
 #todo-input
     {
         background: #333;
@@ -59,6 +72,7 @@
         color: #ffffff;
         padding: 12px 15px;
         width: 70%;
+        box-sizing: border-box;
         border-radius: 5px 0 0 5px;
         font-size: 16px;
     }
@@ -75,6 +89,7 @@
         color: #ffffff;
         border: none;
         padding: 12px 20px;
+        box-sizing: border-box;
         border-radius: 0 5px 5px 0;
         cursor: pointer;
         font-weight: bold;
@@ -91,6 +106,7 @@
         list-style: none;
         padding: 0;
         margin-top: 20px;
+        margin-bottom: 0;
     }
 
 .todo-item
@@ -115,9 +131,19 @@
         color: #888;
     }
 
+.todo-checkbox,
+.todo-delete
+    {
+        background: transparent;
+        border: 0;
+        padding: 0;
+        font: inherit;
+        line-height: 1;
+        cursor: pointer;
+    }
+
 .todo-checkbox
     {
-        cursor: pointer;
         margin-right: 12px;
         color: #D43F52;
         font-size: 18px;
@@ -126,16 +152,24 @@
 .todo-text
     {
         flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
         color: #ffffff;
         font-size: 16px;
     }
 
 .todo-delete
     {
-        cursor: pointer;
         color: #999;
         font-size: 16px;
         transition: color 0.3s ease;
+    }
+
+.todo-checkbox:focus-visible,
+.todo-delete:focus-visible
+    {
+        outline: 2px solid #D43F52;
+        outline-offset: 3px;
     }
 
 .todo-delete:hover
@@ -247,6 +281,8 @@
 .repo-name
     {
         font-weight: bold;
+        min-width: 0;
+        overflow-wrap: anywhere;
     }
 
 .repo-meta
@@ -275,10 +311,11 @@
     {
         perspective: 1000px;
         width: 100%;
-        height: 300px;
+        min-height: 300px;
         display: flex;
         justify-content: center;
         align-items: center;
+        margin-bottom: 15px;
     }
 
 .cube-3d
@@ -317,11 +354,11 @@
     100% { transform: rotateX(360deg) rotateY(360deg); }
 }
 
-/* Demo: Typewriter */
+/* Demo: Typewriter - CORRIGE POUR EVITER LE SAUT */
 .typewriter-container
     {
         text-align: center;
-        padding: 40px 0;
+        padding: 20px 0;
     }
 
 #typewriter-skills
@@ -329,10 +366,14 @@
         font-size: 36px;
         color: #D43F52;
         font-weight: bold;
-        min-height: 50px;
+        height: 50px;
+        line-height: 50px;
         border-right: 3px solid #D43F52;
         padding-right: 10px;
         display: inline-block;
+        width: 12ch;
+        vertical-align: middle;
+        white-space: nowrap;
     }
 
 /* Loading & Error states */
@@ -400,9 +441,16 @@
         width: 100%;
     }
     
+    .todo-controls {
+        flex-direction: column;
+    }
+
     #todo-add {
         width: 100%;
-        margin-top: 10px;
+        margin-top: 0;
         border-radius: 5px;
+    }
+    #typewriter-skills {
+        font-size: 24px;
     }
 }
